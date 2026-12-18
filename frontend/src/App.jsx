@@ -54,7 +54,6 @@ function AuthenticatedImage({ src }) {
     </div>
   );
 }
-
 const contentPrompts = [
   {
     id: 1,
@@ -62,7 +61,8 @@ const contentPrompts = [
     description: "Educational health content",
     prompt: `Create an engaging Facebook health education post for Healthy Living PH.
 
-TOPIC: Randomly select a relevant health topic that is useful to Filipino audiences.
+TOPIC:
+Randomly select a relevant health topic useful to Filipino audiences. Choose a different topic each time this prompt is used. Avoid repeating topics recently covered in the same conversation.
 
 REQUIREMENTS:
 - Start with a powerful, attention-grabbing hook.
@@ -71,24 +71,64 @@ REQUIREMENTS:
 - Explain why the topic matters and how it affects everyday life.
 - Include practical, useful information readers can remember.
 - Avoid exaggerated claims, fearmongering, and unsupported statistics.
-- Do not invent research findings or medical facts.
+- Never invent research findings, medical facts, or statistics.
 - Make the content interesting enough to encourage readers to stop scrolling.
-- End with a question or a relevant call to action.
-- Include an appropriate set of Facebook hashtags.
+- End with a question or relevant call to action.
+- Include appropriate Facebook hashtags.
 
 AUDIENCE: General Filipino audience.
 
 TONE: Informative, approachable, trustworthy, and engaging.
 
-OUTPUT: Ready-to-publish Facebook caption.`
+STRICT DESIGN TEMPLATE REQUIREMENT:
+I will upload a reference image/template. You MUST use that exact image as the design reference.
+
+Preserve its visual identity:
+- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
+- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
+- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
+- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
+- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
+- BRANDING: Preserve existing logos, page names, and brand elements.
+- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+
+IMPORTANT:
+1. Do not invent a new design.
+2. Do not replace or alter the original background.
+3. Do not introduce a different color palette.
+4. Do not use unrelated fonts.
+5. Do not unnecessarily rearrange existing elements.
+6. Do not stretch, distort, or unnecessarily crop the reference image.
+7. Only modify the content areas necessary for the new topic.
+8. Fit the headline, text, and relevant illustrations naturally into the existing template.
+9. Replace placeholder text only where appropriate.
+10. The uploaded template takes priority over your default design preferences.
+
+IMAGE GENERATION — REQUIRED:
+- GENERATE AN ACTUAL IMAGE using your image-generation capability.
+- Do not return only an image prompt, description, or layout suggestion.
+- Create and render the finished Facebook graphic.
+- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
+- Make the headline attention-grabbing and readable on mobile.
+- Use relevant and accurate visual elements.
+- Keep the design clean and avoid overcrowding.
+- Double-check all text for spelling and factual accuracy.
+
+OUTPUT:
+1. Ready-to-publish Facebook caption.
+2. Actual generated Facebook image using my uploaded template.
+
+If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.` 
   },
+
   {
     id: 2,
     title: "Afternoon – Practical Health Tips",
     description: "Actionable everyday health advice",
     prompt: `Create a practical health tips Facebook post for Healthy Living PH.
 
-TOPIC: Randomly choose a useful everyday health topic relevant to Filipino households and lifestyles.
+TOPIC:
+Randomly choose a useful everyday health topic relevant to Filipino households and lifestyles. Choose a different topic each time this prompt is used. Avoid repeating topics recently covered in the same conversation.
 
 REQUIREMENTS:
 - Begin with a relatable hook or common everyday situation.
@@ -105,15 +145,57 @@ AUDIENCE: General Filipino audience.
 
 TONE: Friendly, practical, credible, and easy to understand.
 
-OUTPUT: Ready-to-publish Facebook caption.`
+STRICT DESIGN TEMPLATE REQUIREMENT:
+I will upload a reference image/template. You MUST use that exact image as the design reference.
+
+Preserve its visual identity:
+- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
+- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
+- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
+- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
+- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
+- BRANDING: Preserve existing logos, page names, and brand elements.
+- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+
+IMPORTANT:
+1. Do not invent a new design.
+2. Do not replace or alter the original background.
+3. Do not introduce a different color palette.
+4. Do not use unrelated fonts.
+5. Do not unnecessarily rearrange existing elements.
+6. Do not stretch, distort, or unnecessarily crop the reference image.
+7. Only modify the content areas necessary for the new topic.
+8. Fit the headline, tips, and illustrations naturally into the existing template.
+9. Replace placeholder text only where appropriate.
+10. The uploaded template takes priority over your default design preferences.
+
+IMAGE GENERATION — REQUIRED:
+- GENERATE AN ACTUAL IMAGE using your image-generation capability.
+- Do not return only an image prompt, description, or layout suggestion.
+- Create and render the finished Facebook graphic.
+- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
+- Include a compelling headline.
+- Present 3–5 tips in clearly organized sections.
+- Use relevant illustrations or visual elements.
+- Keep all text readable on mobile screens.
+- Ensure every health recommendation displayed is accurate.
+- Avoid excessive text and clutter.
+
+OUTPUT:
+1. Ready-to-publish Facebook caption.
+2. Actual generated Facebook image using my uploaded template.
+
+If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.`
   },
+
   {
     id: 3,
     title: "Evening – Engagement Post",
     description: "Encourage comments and interaction",
     prompt: `Create an engaging Facebook interaction post for Healthy Living PH.
 
-CONCEPT: Randomly select an interesting health-related question, myth-versus-fact discussion, simple poll, or relatable wellness scenario.
+CONCEPT:
+Randomly select an interesting health-related question, myth-versus-fact discussion, simple poll, or relatable wellness scenario. Vary the format each time this prompt is used. Avoid repeating recent concepts.
 
 REQUIREMENTS:
 - Make the opening immediately capture attention.
@@ -122,21 +204,61 @@ REQUIREMENTS:
 - Make the topic relevant to Filipino everyday experiences.
 - Avoid questions that require readers to reveal private medical information.
 - If presenting a health claim, ensure it is medically accurate.
-- Do not use misleading health myths as established facts.
+- Do not present misleading health myths as established facts.
 - Include a natural call to action.
 - Add relevant hashtags.
 
 TONE: Conversational, fun, inclusive, and informative.
 
-OUTPUT: Ready-to-publish Facebook caption.`
+STRICT DESIGN TEMPLATE REQUIREMENT:
+I will upload a reference image/template. You MUST use that exact image as the design reference.
+
+Preserve its visual identity:
+- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
+- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
+- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
+- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
+- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
+- BRANDING: Preserve existing logos, page names, and brand elements.
+- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+
+IMPORTANT:
+1. Do not invent a new design.
+2. Do not replace or alter the original background.
+3. Do not introduce a different color palette.
+4. Do not use unrelated fonts.
+5. Do not unnecessarily rearrange existing elements.
+6. Do not stretch, distort, or unnecessarily crop the reference image.
+7. Only modify the content areas necessary for the new interaction.
+8. Make the question or poll the main visual focus.
+9. Replace placeholder text only where appropriate.
+10. The uploaded template takes priority over your default design preferences.
+
+IMAGE GENERATION — REQUIRED:
+- GENERATE AN ACTUAL IMAGE using your image-generation capability.
+- Do not return only an image prompt, description, or layout suggestion.
+- Create and render the finished Facebook graphic.
+- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
+- Make the question immediately noticeable.
+- Use relevant illustrations, icons, or visual elements.
+- Keep the design clean and readable on mobile.
+- Avoid overcrowding the graphic.
+
+OUTPUT:
+1. Ready-to-publish Facebook caption.
+2. Actual generated Facebook image using my uploaded template.
+
+If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.`
   },
+
   {
     id: 4,
     title: "Saturday Night – Fruit Matching Game",
     description: "Interactive fruit puzzle",
     prompt: `Create a Saturday night fruit matching game for Healthy Living PH.
 
-CONCEPT: Randomly select a group of familiar fruits commonly found in the Philippines.
+CONCEPT:
+Randomly select a group of familiar fruits commonly found in the Philippines. Create a different matching challenge each time this prompt is used.
 
 REQUIREMENTS:
 - Create a simple and visually interesting fruit matching or identification challenge.
@@ -149,22 +271,63 @@ REQUIREMENTS:
 - Include a short, engaging closing line.
 - Keep the content suitable for a Facebook post.
 
+STRICT DESIGN TEMPLATE REQUIREMENT:
+I will upload a reference image/template. You MUST use that exact image as the design reference.
+
+Preserve its visual identity:
+- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
+- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
+- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
+- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
+- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
+- BRANDING: Preserve existing logos, page names, and brand elements.
+- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+
+IMPORTANT:
+1. Do not invent a new design.
+2. Do not replace or alter the original background.
+3. Do not introduce a different color palette.
+4. Do not use unrelated fonts.
+5. Do not unnecessarily rearrange existing elements.
+6. Do not stretch, distort, or unnecessarily crop the reference image.
+7. Only modify the content areas necessary for the game.
+8. Make the fruit puzzle the main visual focus.
+9. Do not reveal the answer key on the public-facing graphic.
+10. The uploaded template takes priority over your default design preferences.
+
+IMAGE GENERATION — REQUIRED:
+- GENERATE AN ACTUAL IMAGE using your image-generation capability.
+- Do not return only an image prompt, description, or layout suggestion.
+- Create and render the finished game graphic.
+- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
+- Use colorful, recognizable, accurately represented fruit illustrations.
+- Arrange the fruits clearly so participants can easily identify and match them.
+- Include simple, readable game instructions.
+- Make the puzzle visually appealing and easy to participate in.
+- Double-check that the matching arrangement and answer key are consistent.
+
 OUTPUT:
 1. Game title.
 2. Short instructions.
 3. Fruit matching challenge.
 4. Facebook caption.
 5. Answer key separately for the page administrator.
+6. Actual generated Facebook image using my uploaded template.
 
-IMPORTANT: Ensure the answer key is correct.`
+IMPORTANT:
+- Never include the answer key in the public-facing image.
+- Ensure the answer key is correct.
+- If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.`
   },
+
   {
     id: 5,
     title: "Sunday – Health Trivia",
     description: "Educational static trivia post",
     prompt: `Create a Sunday health trivia post for Healthy Living PH.
 
-TOPIC: Randomly select an interesting, educational, and medically accurate health fact relevant to everyday life.
+TOPIC:
+Randomly select an interesting, educational, and medically accurate health fact relevant to everyday life. Choose a different topic each time this prompt is used. Avoid repeating recently used trivia topics.
 
 REQUIREMENTS:
 - Present one compelling trivia question.
@@ -178,19 +341,58 @@ REQUIREMENTS:
 - Encourage readers to comment their answers.
 - Include relevant hashtags.
 
+STRICT DESIGN TEMPLATE REQUIREMENT:
+I will upload a reference image/template. You MUST use that exact image as the design reference.
+
+Preserve its visual identity:
+- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
+- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
+- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
+- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
+- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
+- BRANDING: Preserve existing logos, page names, and brand elements.
+- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+
+IMPORTANT:
+1. Do not invent a new design.
+2. Do not replace or alter the original background.
+3. Do not introduce a different color palette.
+4. Do not use unrelated fonts.
+5. Do not unnecessarily rearrange existing elements.
+6. Do not stretch, distort, or unnecessarily crop the reference image.
+7. Only modify the content areas necessary for the trivia.
+8. Make the trivia question and options the main visual focus.
+9. Do not reveal the correct answer on the public-facing graphic.
+10. The uploaded template takes priority over your default design preferences.
+
+IMAGE GENERATION — REQUIRED:
+- GENERATE AN ACTUAL STATIC IMAGE using your image-generation capability.
+- Do not return only an image prompt, description, or layout suggestion.
+- Create and render the finished Facebook trivia graphic.
+- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
+- Display all multiple-choice options clearly.
+- Use relevant illustrations or visual elements.
+- Ensure the text is readable on mobile screens.
+- Do not reveal the correct answer on the public-facing graphic.
+- Double-check spelling and factual accuracy.
+
 OUTPUT:
 1. Catchy trivia title.
 2. Trivia question.
 3. Multiple-choice options.
 4. Correct answer.
 5. Brief explanation.
-6. Source reference.
+6. Credible source reference.
 7. Facebook caption.
+8. Actual generated Facebook image using my uploaded template.
 
-IMPORTANT: This is a STATIC trivia post. Do not create a video or Reel script.`
+IMPORTANT:
+- This is a STATIC image post only.
+- Do not create a video, Reel, animation, or video script.
+- Do not display the correct answer on the public-facing image.
+- If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.`
   }
 ];
-
 function ContentPromptCard({ item }) {
   const [copied, setCopied] = useState(false);
 
