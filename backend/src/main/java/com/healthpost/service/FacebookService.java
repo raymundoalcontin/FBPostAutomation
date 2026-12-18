@@ -4,7 +4,7 @@ package com.healthpost.service;
 import com.healthpost.model.Post;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.FileSystemResource;
-import org.springframework.http.*;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
@@ -12,6 +12,7 @@ import org.springframework.web.client.RestClient;
 
 import java.nio.file.Path;
 import java.util.Map;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
 public class FacebookService {
@@ -29,7 +30,7 @@ public class FacebookService {
 
         if (pageId.isBlank() || token.isBlank()) {
             throw new IllegalStateException(
-                "Set META_PAGE_ID and META_PAGE_ACCESS_TOKEN first."
+                "Facebook Page ID or access token is missing."
             );
         }
 
@@ -39,7 +40,7 @@ public class FacebookService {
 
         if (!image.toFile().exists()) {
             throw new IllegalStateException(
-                "The uploaded image file is missing on the server."
+                "Uploaded image file is missing."
             );
         }
 
@@ -62,35 +63,24 @@ public class FacebookService {
                 .retrieve()
                 .body(String.class);
 
-        if (response == null || response.isBlank()) {
-            throw new IllegalStateException(
-                "Facebook returned an empty response."
-            );
-        }
-
         try {
-            com.fasterxml.jackson.databind.ObjectMapper mapper =
-                    new com.fasterxml.jackson.databind.ObjectMapper();
-
+            ObjectMapper mapper = new ObjectMapper();
             Map<?, ?> result = mapper.readValue(response, Map.class);
 
-            Object id = result.get("post_id");
+            Object postId = result.get("post_id");
 
-            if (id == null) {
-                id = result.get("id");
-            }
-
-            if (id == null) {
+            if (postId == null) {
                 throw new IllegalStateException(
-                    "Facebook did not return a post ID: " + response
+                    "Facebook published the photo but did not return "
+                    + "a Page post ID. Response: " + response
                 );
             }
 
-            return id.toString();
+            return postId.toString();
 
         } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
             throw new IllegalStateException(
-                "Could not read Facebook's response: " + response,
+                "Could not parse Facebook response: " + response,
                 ex
             );
         }

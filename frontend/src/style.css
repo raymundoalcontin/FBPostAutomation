@@ -88,3 +88,7 @@
     cursor: pointer;
   }
   
+
+  .postActions a {
+    text-decoration: none;
+  }

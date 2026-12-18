@@ -512,25 +512,36 @@ export default function App() {
                       <small className="error">{p.errorMessage}</small>
                     )}
 
-                    <div className="postActions">
-                      {(p.status === 'SCHEDULED' || p.status === 'FAILED') && (
-                        <button
-                          onClick={() => publishNow(p.id)}
-                          className="smallAction"
-                        >
-                          <Send size={13} /> Publish now
-                        </button>
-                      )}
+<div className="postActions">
+  {p.status === 'PUBLISHED' && p.facebookPostUrl && (
+    <a
+      href={p.facebookPostUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="smallAction"
+    >
+      View on Facebook
+    </a>
+  )}
 
-                      {p.status === 'SCHEDULED' && (
-                        <button
-                          onClick={() => remove(p.id)}
-                          className="smallAction delete"
-                        >
-                          <Trash2 size={13} /> Delete
-                        </button>
-                      )}
-                    </div>
+  {(p.status === 'SCHEDULED' || p.status === 'FAILED') && (
+    <button
+      onClick={() => publishNow(p.id)}
+      className="smallAction"
+    >
+      <Send size={13} /> Publish now
+    </button>
+  )}
+
+  {p.status === 'SCHEDULED' && (
+    <button
+      onClick={() => remove(p.id)}
+      className="smallAction delete"
+    >
+      <Trash2 size={13} /> Delete
+    </button>
+  )}
+</div>
                   </div>
                 </article>
               ))}

@@ -25,4 +25,11 @@ public class Post {
     public String getFacebookPostId(){return facebookPostId;} public void setFacebookPostId(String v){facebookPostId=v;}
     public String getErrorMessage(){return errorMessage;} public void setErrorMessage(String v){errorMessage=v;}
     public Instant getCreatedAt(){return createdAt;} public void setCreatedAt(Instant v){createdAt=v;}
+    public String getFacebookPostUrl() {
+        if (facebookPostId == null || facebookPostId.isBlank()) {
+            return null;
+        }
+    
+        return "https://www.facebook.com/" + facebookPostId;
+    }
 }
