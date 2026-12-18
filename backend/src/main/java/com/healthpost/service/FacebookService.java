@@ -26,7 +26,8 @@ public class FacebookService {
     private String version;
 
     public String publish(Post post) {
-
+        System.out.println("Loaded token length: " + token.length());
+    System.out.println("Loaded token starts with: " + token.substring(0, 10));
         if (pageId.isBlank() || token.isBlank()) {
             throw new IllegalStateException(
                     "Facebook Page ID or access token is missing.");

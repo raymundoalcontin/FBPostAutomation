@@ -122,6 +122,7 @@ public class ApiController {
             post.setErrorMessage(null);
 
         } catch (Exception ex) {
+            ex.printStackTrace();
             post.setStatus("FAILED");
             post.setErrorMessage(ex.getMessage());
         }
