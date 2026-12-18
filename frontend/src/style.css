@@ -92,3 +92,225 @@
   .postActions a {
     text-decoration: none;
   }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 260px;
+    gap: 18px;
+    align-items: start;
+  }
+  
+  .contentReminder {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e8e9ed;
+    border-radius: 16px;
+  }
+  
+  .reminderHeader {
+    margin-bottom: 22px;
+  }
+  
+  .reminderHeader h3 {
+    font-size: 20px;
+    margin: 8px 0 5px;
+    color: #172b4d;
+  }
+  
+  .reminderHeader p,
+  .dailyReminder p,
+  .specialReminder p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #778195;
+    margin: 5px 0 0;
+  }
+  
+  .dailyReminder {
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f4;
+  }
+  
+  .reminderTime {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #477b68;
+  }
+  
+  .dailyReminder h4,
+  .specialReminder h4 {
+    font-size: 14px;
+    margin: 7px 0 0;
+    color: #253650;
+  }
+  
+  .specialReminder {
+    margin-top: 15px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #f1f7f3;
+  }
+  
+  .specialDay {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #39785b;
+  }
+  
+  .specialReminder.sunday {
+    background: #f2f3fa;
+  }
+  
+  .specialReminder.sunday .specialDay {
+    color: #59669c;
+  }
+  
+  .reminderFooter {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f4;
+  }
+  
+  .reminderFooter strong {
+    font-size: 12px;
+    color: #294b3c;
+  }
+  
+  .reminderFooter span {
+    font-size: 11px;
+    color: #8992a1;
+  }
+  
+  @media (max-width: 1100px) {
+    .layout {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .contentReminder {
+      grid-column: 1 / -1;
+    }
+  }
+  
+  @media (max-width: 700px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  
+    .contentReminder {
+      grid-column: auto;
+    }
+  }
+/* CONTENT PROMPTS */
+.content-reminder {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+    height: fit-content;
+    box-shadow: none;
+  }
+  
+  .content-reminder h2 {
+    color: #222;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+  }
+  
+  .reminder-subtitle {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 5px 0 16px;
+  }
+  
+  .content-prompt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  
+  .content-prompt-card {
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 9px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  
+  .content-prompt-card:hover {
+    background: #f5f5f5;
+    border-color: #ddd;
+  }
+  
+  .content-prompt-card h3 {
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+  }
+  
+  .content-prompt-card p {
+    color: #888;
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 4px 0 0;
+  }
+  
+  /* COPY BUTTON */
+  .copy-prompt-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    background: #f0f0f0;
+    color: #444;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .copy-prompt-btn:hover {
+    background: #e5e5e5;
+    color: #222;
+  }
+  
+  .copy-prompt-btn:active {
+    transform: scale(0.98);
+  }
+  
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .content-reminder {
+      grid-column: 1 / -1;
+    }
+  
+    .content-prompt-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .content-reminder {
+      padding: 15px;
+    }
+  
+    .content-prompt-list {
+      grid-template-columns: 1fr;
+    }
+  }

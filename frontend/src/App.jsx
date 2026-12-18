@@ -55,6 +55,174 @@ function AuthenticatedImage({ src }) {
   );
 }
 
+const contentPrompts = [
+  {
+    id: 1,
+    title: "Morning – Health Education",
+    description: "Educational health content",
+    prompt: `Create an engaging Facebook health education post for Healthy Living PH.
+
+TOPIC: Randomly select a relevant health topic that is useful to Filipino audiences.
+
+REQUIREMENTS:
+- Start with a powerful, attention-grabbing hook.
+- Explain the health topic accurately using simple, understandable language.
+- Prioritize evidence-based information from credible health organizations such as WHO, DOH, and CDC.
+- Explain why the topic matters and how it affects everyday life.
+- Include practical, useful information readers can remember.
+- Avoid exaggerated claims, fearmongering, and unsupported statistics.
+- Do not invent research findings or medical facts.
+- Make the content interesting enough to encourage readers to stop scrolling.
+- End with a question or a relevant call to action.
+- Include an appropriate set of Facebook hashtags.
+
+AUDIENCE: General Filipino audience.
+
+TONE: Informative, approachable, trustworthy, and engaging.
+
+OUTPUT: Ready-to-publish Facebook caption.`
+  },
+  {
+    id: 2,
+    title: "Afternoon – Practical Health Tips",
+    description: "Actionable everyday health advice",
+    prompt: `Create a practical health tips Facebook post for Healthy Living PH.
+
+TOPIC: Randomly choose a useful everyday health topic relevant to Filipino households and lifestyles.
+
+REQUIREMENTS:
+- Begin with a relatable hook or common everyday situation.
+- Provide 3–5 practical and realistic health tips.
+- Make every tip specific, understandable, and actionable.
+- Prioritize medically accurate, evidence-based recommendations.
+- Consider Filipino food, routines, weather, and daily lifestyles when relevant.
+- Avoid unrealistic advice, unsupported remedies, and exaggerated promises.
+- Explain important safety precautions when necessary.
+- End with an engaging question or call to action.
+- Include relevant hashtags.
+
+AUDIENCE: General Filipino audience.
+
+TONE: Friendly, practical, credible, and easy to understand.
+
+OUTPUT: Ready-to-publish Facebook caption.`
+  },
+  {
+    id: 3,
+    title: "Evening – Engagement Post",
+    description: "Encourage comments and interaction",
+    prompt: `Create an engaging Facebook interaction post for Healthy Living PH.
+
+CONCEPT: Randomly select an interesting health-related question, myth-versus-fact discussion, simple poll, or relatable wellness scenario.
+
+REQUIREMENTS:
+- Make the opening immediately capture attention.
+- Encourage readers to participate in the comments.
+- Keep the question easy to understand and answer.
+- Make the topic relevant to Filipino everyday experiences.
+- Avoid questions that require readers to reveal private medical information.
+- If presenting a health claim, ensure it is medically accurate.
+- Do not use misleading health myths as established facts.
+- Include a natural call to action.
+- Add relevant hashtags.
+
+TONE: Conversational, fun, inclusive, and informative.
+
+OUTPUT: Ready-to-publish Facebook caption.`
+  },
+  {
+    id: 4,
+    title: "Saturday Night – Fruit Matching Game",
+    description: "Interactive fruit puzzle",
+    prompt: `Create a Saturday night fruit matching game for Healthy Living PH.
+
+CONCEPT: Randomly select a group of familiar fruits commonly found in the Philippines.
+
+REQUIREMENTS:
+- Create a simple and visually interesting fruit matching or identification challenge.
+- Make the mechanics easy to understand.
+- Include a catchy opening that encourages participation.
+- Use familiar fruit names and accurate fruit information.
+- Make the challenge enjoyable for different age groups.
+- Do not reveal the answers immediately.
+- Encourage participants to comment their answers.
+- Include a short, engaging closing line.
+- Keep the content suitable for a Facebook post.
+
+OUTPUT:
+1. Game title.
+2. Short instructions.
+3. Fruit matching challenge.
+4. Facebook caption.
+5. Answer key separately for the page administrator.
+
+IMPORTANT: Ensure the answer key is correct.`
+  },
+  {
+    id: 5,
+    title: "Sunday – Health Trivia",
+    description: "Educational static trivia post",
+    prompt: `Create a Sunday health trivia post for Healthy Living PH.
+
+TOPIC: Randomly select an interesting, educational, and medically accurate health fact relevant to everyday life.
+
+REQUIREMENTS:
+- Present one compelling trivia question.
+- Use a multiple-choice format with 3–4 options.
+- Make the question interesting enough to encourage comments.
+- Ensure the correct answer is supported by credible health sources.
+- Avoid fabricated statistics and misleading medical claims.
+- Provide a short explanation of the correct answer.
+- Include a credible source reference for fact-checking.
+- Keep the language simple and accessible to Filipino readers.
+- Encourage readers to comment their answers.
+- Include relevant hashtags.
+
+OUTPUT:
+1. Catchy trivia title.
+2. Trivia question.
+3. Multiple-choice options.
+4. Correct answer.
+5. Brief explanation.
+6. Source reference.
+7. Facebook caption.
+
+IMPORTANT: This is a STATIC trivia post. Do not create a video or Reel script.`
+  }
+];
+
+function ContentPromptCard({ item }) {
+  const [copied, setCopied] = useState(false);
+
+  const copyPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(item.prompt);
+      setCopied(true);
+
+      setTimeout(() => setCopied(false), 2000);
+    } catch (error) {
+      alert("Unable to copy. Please check clipboard permissions.");
+    }
+  };
+
+  return (
+    <div className="content-prompt-card">
+      <div>
+        <h3>{item.title}</h3>
+        <p>{item.description}</p>
+      </div>
+
+      <button
+        type="button"
+        className="copy-prompt-btn"
+        onClick={copyPrompt}
+      >
+        {copied ? "Copied!" : "Copy Prompt"}
+      </button>
+    </div>
+  );
+}
+
 export default function App() {
   const [authHeader, setAuthHeader] = useState(
     () => sessionStorage.getItem('hp_auth') || ''
@@ -589,6 +757,19 @@ export default function App() {
             </div>
           )}
         </section>
+        <aside className="panel content-reminder">
+  <h2>Content Prompts</h2>
+  <p className="reminder-subtitle">
+    Your weekly content prompts. Copy and use anytime.
+  </p>
+
+  <div className="content-prompt-list">
+    {contentPrompts.map((item) => (
+      <ContentPromptCard key={item.id} item={item} />
+    ))}
+  </div>
+</aside>
+        
       </div>
 
       <footer>
