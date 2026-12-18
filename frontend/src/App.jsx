@@ -18,34 +18,43 @@ const localDateTime = (date) => {
   return d.toISOString().slice(0, 16);
 };
 
-const imageUrl = (path) =>
-  `${API}/uploads/${encodeURIComponent((path || '').split(/[\\/]/).pop() || '')}`;
+const SUPABASE_URL = 'https://lprkeksaaqsmfveplqlq.supabase.co';
 
-function AuthenticatedImage({ src, authHeader }) {
-  const [image, setImage] = useState('');
+const imageUrl = (path) => {
+  if (!path) return '';
+
+  // Already a complete Supabase URL
+  if (path.startsWith('http://') || path.startsWith('https://')) {
+    return path;
+  }
+
+  // Relative Supabase Storage path
+  const cleanPath = path.replace(/^\/+/, '');
+
+  return `${SUPABASE_URL}/storage/v1/object/public/TOPOST/${cleanPath
+    .split('/')
+    .map(encodeURIComponent)
+    .join('/')}`;
+};
+
+function AuthenticatedImage({ src }) {
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
-    let objectUrl;
+    setImageError(false);
+  }, [src]);
 
-    fetch(src, {
-      headers: { Authorization: authHeader }
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error('Image unavailable');
-        return response.blob();
-      })
-      .then((blob) => {
-        objectUrl = URL.createObjectURL(blob);
-        setImage(objectUrl);
-      })
-      .catch(() => setImage(''));
-
-    return () => {
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [src, authHeader]);
-
-  return image ? <img src={image} alt="Post" /> : <div className="postImagePlaceholder" />;
+  return !imageError ? (
+    <img
+      src={src}
+      alt="Post"
+      onError={() => setImageError(true)}
+    />
+  ) : (
+    <div className="postImagePlaceholder">
+      Image unavailable
+    </div>
+  );
 }
 
 export default function App() {
@@ -80,8 +89,26 @@ export default function App() {
     });
 
   const load = async () => {
+    const r = await authorizedFetch(`${API}/api/posts`);
+
+console.log('Response status:', r.status);
+
+if (r.status === 401) {
+  logout();
+  return;
+}
+
+if (!r.ok) throw new Error('Could not load posts');
+
+const data = await r.json();
+
+console.log('POST DATA:', data);
+
+setPosts(data);
+
     if (!authHeader) return;
 
+    
     setRefreshing(true);
 
     try {
@@ -488,11 +515,12 @@ export default function App() {
           ) : (
             <div className="postList">
               {posts.map((p) => (
+                
                 <article className="post" key={p.id}>
                   <AuthenticatedImage
-                    src={imageUrl(p.imagePath)}
-                    authHeader={authHeader}
-                  />
+  src={imageUrl(p.imagePath)}
+  
+/>
 
                   <div className="postBody">
                     <div className="postMeta">
