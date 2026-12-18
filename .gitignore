@@ -1,0 +1,11 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java / Spring Boot
+target/
+
+# Node
+node_modules/
+dist/
