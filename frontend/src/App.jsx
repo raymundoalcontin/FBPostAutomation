@@ -23,12 +23,10 @@ const SUPABASE_URL = 'https://lprkeksaaqsmfveplqlq.supabase.co';
 const imageUrl = (path) => {
   if (!path) return '';
 
-  // Already a complete Supabase URL
   if (path.startsWith('http://') || path.startsWith('https://')) {
     return path;
   }
 
-  // Relative Supabase Storage path
   const cleanPath = path.replace(/^\/+/, '');
 
   return `${SUPABASE_URL}/storage/v1/object/public/TOPOST/${cleanPath
@@ -88,27 +86,18 @@ export default function App() {
       }
     });
 
+  const logout = () => {
+    sessionStorage.removeItem('hp_auth');
+    setAuthHeader('');
+    setPosts([]);
+    setCaption('');
+    setFile(null);
+    setMessage('');
+  };
+
   const load = async () => {
-    const r = await authorizedFetch(`${API}/api/posts`);
-
-console.log('Response status:', r.status);
-
-if (r.status === 401) {
-  logout();
-  return;
-}
-
-if (!r.ok) throw new Error('Could not load posts');
-
-const data = await r.json();
-
-console.log('POST DATA:', data);
-
-setPosts(data);
-
     if (!authHeader) return;
 
-    
     setRefreshing(true);
 
     try {
@@ -121,7 +110,9 @@ setPosts(data);
 
       if (!r.ok) throw new Error('Could not load posts');
 
-      setPosts(await r.json());
+      const data = await r.json();
+      console.log('POSTS FROM BACKEND:', data);
+      setPosts(data);
     } catch (e) {
       setMessage(e.message);
     } finally {
@@ -197,15 +188,6 @@ setPosts(data);
     }
   };
 
-  const logout = () => {
-    sessionStorage.removeItem('hp_auth');
-    setAuthHeader('');
-    setPosts([]);
-    setCaption('');
-    setFile(null);
-    setMessage('');
-  };
-
   const chooseFile = (e) => {
     const selected = e.target.files?.[0];
 
@@ -213,6 +195,7 @@ setPosts(data);
 
     if (!['image/jpeg', 'image/png'].includes(selected.type)) {
       setMessage('Choose a JPG or PNG image.');
+      e.target.value = '';
       return;
     }
 
@@ -256,12 +239,21 @@ setPosts(data);
 
       const result = await r.json();
 
-      if (!r.ok) throw new Error(result.message || 'Could not schedule post.');
+      if (!r.ok) {
+        throw new Error(
+          result.message || result.error || 'Could not schedule post.'
+        );
+      }
 
-      setMessage('Post scheduled. HealthPost Studio will publish it at the selected time.');
+      setMessage(
+        'Post scheduled. HealthPost Studio will publish it at the selected time.'
+      );
+
       setCaption('');
       setFile(null);
-      setScheduledAt(localDateTime(new Date(Date.now() + 10 * 60000)));
+      setScheduledAt(
+        localDateTime(new Date(Date.now() + 10 * 60000))
+      );
 
       await load();
     } catch (err) {
@@ -275,13 +267,16 @@ setPosts(data);
     if (!confirm('Publish this post to your Facebook Page now?')) return;
 
     try {
-      const r = await authorizedFetch(`${API}/api/posts/${id}/publish-now`, {
-        method: 'POST'
-      });
+      const r = await authorizedFetch(
+        `${API}/api/posts/${id}/publish-now`,
+        { method: 'POST' }
+      );
 
       const p = await r.json();
 
-      if (!r.ok) throw new Error(p.message || 'Publish failed');
+      if (!r.ok) {
+        throw new Error(p.message || p.error || 'Publish failed');
+      }
 
       setMessage(
         p.status === 'PUBLISHED'
@@ -353,9 +348,15 @@ setPosts(data);
               required
             />
 
-            {loginError && <div className="loginError">{loginError}</div>}
+            {loginError && (
+              <div className="loginError">{loginError}</div>
+            )}
 
-            <button className="primary" disabled={loggingIn} style={{ marginTop: 22 }}>
+            <button
+              className="primary"
+              disabled={loggingIn}
+              style={{ marginTop: 22 }}
+            >
               {loggingIn ? (
                 <LoaderCircle className="spin" size={18} />
               ) : (
@@ -387,6 +388,7 @@ setPosts(data);
           <div className="live">
             <span /> Scheduler active
           </div>
+
           <button className="logoutButton" onClick={logout}>
             <LogOut size={14} /> Log out
           </button>
@@ -408,8 +410,11 @@ setPosts(data);
             <strong>{scheduledCount}</strong>
             <span>Scheduled</span>
           </div>
+
           <div>
-            <strong>{posts.filter((p) => p.status === 'PUBLISHED').length}</strong>
+            <strong>
+              {posts.filter((p) => p.status === 'PUBLISHED').length}
+            </strong>
             <span>Published</span>
           </div>
         </div>
@@ -440,6 +445,7 @@ setPosts(data);
                   <span>JPG or PNG · up to 10 MB</span>
                 </div>
               )}
+
               <span className="changeImage">
                 <Upload size={15} /> {file ? 'Change image' : 'Browse files'}
               </span>
@@ -448,12 +454,15 @@ setPosts(data);
             <input
               id="imageInput"
               type="file"
-              accept="image/jpeg,image/png,image/webp"
+              accept="image/jpeg,image/png"
               onChange={chooseFile}
               hidden
             />
 
-            <label className="fieldLabel" htmlFor="caption">Caption</label>
+            <label className="fieldLabel" htmlFor="caption">
+              Caption
+            </label>
+
             <textarea
               id="caption"
               value={caption}
@@ -461,6 +470,7 @@ setPosts(data);
               placeholder="Write the caption for your Facebook post..."
               maxLength={5000}
             />
+
             <div className="counter">{caption.length}/5000</div>
 
             <label className="fieldLabel" htmlFor="schedule">
@@ -501,7 +511,11 @@ setPosts(data);
               <h3>Post history</h3>
             </div>
 
-            <button className="textButton" onClick={load} disabled={refreshing}>
+            <button
+              className="textButton"
+              onClick={load}
+              disabled={refreshing}
+            >
               {refreshing ? 'Refreshing…' : 'Refresh'}
             </button>
           </div>
@@ -510,23 +524,22 @@ setPosts(data);
             <div className="empty">
               <CalendarClock size={30} />
               <b>No posts yet</b>
-              <span>Your scheduled and published posts will appear here.</span>
+              <span>
+                Your scheduled and published posts will appear here.
+              </span>
             </div>
           ) : (
             <div className="postList">
               {posts.map((p) => (
-                
                 <article className="post" key={p.id}>
-                  <AuthenticatedImage
-  src={imageUrl(p.imagePath)}
-  
-/>
+                  <AuthenticatedImage src={imageUrl(p.imagePath)} />
 
                   <div className="postBody">
                     <div className="postMeta">
                       <span className={`status ${p.status.toLowerCase()}`}>
                         {p.status}
                       </span>
+
                       <span>
                         {p.scheduledAt
                           ? new Date(p.scheduledAt).toLocaleString()
@@ -540,36 +553,36 @@ setPosts(data);
                       <small className="error">{p.errorMessage}</small>
                     )}
 
-<div className="postActions">
-  {p.status === 'PUBLISHED' && p.facebookPostUrl && (
-    <a
-      href={p.facebookPostUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="smallAction"
-    >
-      View on Facebook
-    </a>
-  )}
+                    <div className="postActions">
+                      {p.status === 'PUBLISHED' && p.facebookPostUrl && (
+                        <a
+                          href={p.facebookPostUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="smallAction"
+                        >
+                          View on Facebook
+                        </a>
+                      )}
 
-  {(p.status === 'SCHEDULED' || p.status === 'FAILED') && (
-    <button
-      onClick={() => publishNow(p.id)}
-      className="smallAction"
-    >
-      <Send size={13} /> Publish now
-    </button>
-  )}
+                      {(p.status === 'SCHEDULED' || p.status === 'FAILED') && (
+                        <button
+                          onClick={() => publishNow(p.id)}
+                          className="smallAction"
+                        >
+                          <Send size={13} /> Publish now
+                        </button>
+                      )}
 
-  {p.status === 'SCHEDULED' && (
-    <button
-      onClick={() => remove(p.id)}
-      className="smallAction delete"
-    >
-      <Trash2 size={13} /> Delete
-    </button>
-  )}
-</div>
+                      {p.status === 'SCHEDULED' && (
+                        <button
+                          onClick={() => remove(p.id)}
+                          className="smallAction delete"
+                        >
+                          <Trash2 size={13} /> Delete
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </article>
               ))}
