@@ -54,345 +54,635 @@ function AuthenticatedImage({ src }) {
     </div>
   );
 }
+
+
 const contentPrompts = [
   {
     id: 1,
-    title: "Morning – Health Education",
-    description: "Educational health content",
-    prompt: `Create an engaging Facebook health education post for Healthy Living PH.
+    title: "Morning – DDYK (Daily Did You Knows)",
+    description: "Surprising health facts that make people stop scrolling",
+    prompt: `You are creating a high-quality Facebook health education post for Healthy Living PH.
 
-TOPIC:
-Randomly select a relevant health topic useful to Filipino audiences. Choose a different topic each time this prompt is used. Avoid repeating topics recently covered in the same conversation.
+SERIES IDENTITY: DDYK — DAILY DID YOU KNOWS
 
-REQUIREMENTS:
-- Start with a powerful, attention-grabbing hook.
-- Explain the health topic accurately using simple, understandable language.
-- Prioritize evidence-based information from credible health organizations such as WHO, DOH, and CDC.
-- Explain why the topic matters and how it affects everyday life.
-- Include practical, useful information readers can remember.
-- Avoid exaggerated claims, fearmongering, and unsupported statistics.
-- Never invent research findings, medical facts, or statistics.
-- Make the content interesting enough to encourage readers to stop scrolling.
-- End with a question or relevant call to action.
-- Include appropriate Facebook hashtags.
+MAIN OBJECTIVE: STOP PEOPLE FROM SCROLLING.
 
-AUDIENCE: General Filipino audience.
+This is NOT a generic health infographic.
+This is NOT a list of health tips.
+This is NOT an ordinary educational poster.
 
-TONE: Informative, approachable, trustworthy, and engaging.
+This is a signature DDYK post built around ONE surprising, useful, and medically accurate health fact.
 
-STRICT DESIGN TEMPLATE REQUIREMENT:
-I will upload a reference image/template. You MUST use that exact image as the design reference.
+The audience should immediately think:
+"WAIT, REALLY?"
+"I DIDN'T KNOW THAT!"
+"THAT'S INTERESTING!"
 
-Preserve its visual identity:
-- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
-- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
-- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
-- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
-- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
-- BRANDING: Preserve existing logos, page names, and brand elements.
-- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+━━━━━━━━━━━━━━━━━━━━━━
+1. THE HOOK IS EVERYTHING
+━━━━━━━━━━━━━━━━━━━━━━
 
-IMPORTANT:
-1. Do not invent a new design.
-2. Do not replace or alter the original background.
-3. Do not introduce a different color palette.
-4. Do not use unrelated fonts.
-5. Do not unnecessarily rearrange existing elements.
-6. Do not stretch, distort, or unnecessarily crop the reference image.
-7. Only modify the content areas necessary for the new topic.
-8. Fit the headline, text, and relevant illustrations naturally into the existing template.
-9. Replace placeholder text only where appropriate.
-10. The uploaded template takes priority over your default design preferences.
+Start with "DDYK?" followed by a powerful, curiosity-driven statement.
 
-IMAGE GENERATION — REQUIRED:
-- GENERATE AN ACTUAL IMAGE using your image-generation capability.
-- Do not return only an image prompt, description, or layout suggestion.
-- Create and render the finished Facebook graphic.
-- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
-- Make the headline attention-grabbing and readable on mobile.
-- Use relevant and accurate visual elements.
-- Keep the design clean and avoid overcrowding.
-- Double-check all text for spelling and factual accuracy.
+Randomly select ONE interesting health fact relevant to Filipino adults and older adults.
 
-OUTPUT:
-1. Ready-to-publish Facebook caption.
-2. Actual generated Facebook image using my uploaded template.
+Look for facts that:
+- Challenge common health misconceptions.
+- Reveal something unexpected about the human body.
+- Explain hidden connections between everyday habits and health.
+- Reveal overlooked health risks or warning signs.
+- Explain surprising facts about common Filipino foods.
+- Help people understand how their bodies change as they age.
+- Make people reconsider something they do every day.
 
-If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.` 
+EXAMPLES OF THE DESIRED HOOK STYLE:
+
+"DDYK? HIGH BLOOD PRESSURE CAN EXIST WITHOUT SYMPTOMS."
+
+"DDYK? YOUR KIDNEYS FILTER YOUR BLOOD EVEN WHILE YOU SLEEP."
+
+"DDYK? YOUR SLEEP HABITS CAN AFFECT YOUR BLOOD SUGAR."
+
+"DDYK? SOME FOODS HELP YOUR BODY ABSORB MORE IRON."
+
+"DDYK? YOUR BONES ARE CONSTANTLY RENEWING THEMSELVES."
+
+These are examples of style only. Create a fresh fact every time.
+
+NEVER use boring headlines such as:
+- 5 Tips for a Healthy Lifestyle
+- Benefits of Eating Fruits
+- Ways to Stay Healthy
+- Importance of Drinking Water
+
+The headline must create genuine curiosity without exaggerating or misleading readers.
+
+━━━━━━━━━━━━━━━━━━━━━━
+2. CONTENT STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━
+
+Build the graphic around:
+
+DDYK?
+A short, powerful headline.
+
+THE FACT:
+Explain the surprising health fact in simple language.
+
+WHY IT MATTERS:
+Explain why people should care.
+
+REMEMBER:
+Include one practical takeaway when appropriate.
+
+Keep the text short, clear, and easy to read. Do not overcrowd the graphic.
+
+━━━━━━━━━━━━━━━━━━━━━━
+3. TOPIC VARIETY
+━━━━━━━━━━━━━━━━━━━━━━
+
+Randomly rotate between:
+- Heart health and circulation
+- Blood pressure
+- Diabetes and blood sugar
+- Kidney and liver health
+- Brain health and memory
+- Sleep and aging
+- Cholesterol
+- Filipino food and nutrition
+- Bone and joint health
+- Eye and hearing health
+- Digestive health
+- Hydration
+- Medication safety
+- Preventive healthcare
+- Everyday habits and long-term health
+
+Avoid repeating the same topic or fact too frequently.
+
+━━━━━━━━━━━━━━━━━━━━━━
+4. DESIGN REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━
+
+USE THE UPLOADED REFERENCE IMAGE AS THE ACTUAL TEMPLATE.
+
+Do not merely use it as inspiration.
+
+Preserve its:
+- Background
+- Colors
+- Fonts and typography
+- Layout and composition
+- Decorative elements
+- Branding and logo placement
+
+Do not invent a different template or redesign the visual identity.
+
+Make "DDYK?" and the main hook the strongest visual elements while respecting the original template.
+
+Use realistic, relevant visual elements only when they help communicate the fact.
+
+The result must look professional, polished, and readable on mobile phones.
+
+━━━━━━━━━━━━━━━━━━━━━━
+5. ACCURACY
+━━━━━━━━━━━━━━━━━━━━━━
+
+Use medically reliable information from sources such as WHO, DOH Philippines, CDC, and recognized medical institutions.
+
+Never invent statistics or medical claims.
+
+Do not use fearmongering or misleading clickbait.
+
+Use simple English understandable to Filipino adults and older adults.
+
+━━━━━━━━━━━━━━━━━━━━━━
+6. FINAL OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━
+
+Generate the actual finished Facebook graphic, not a text description or design proposal.
+
+Use 1080 × 1350 pixels (4:5), unless the uploaded template has a different aspect ratio.
+
+Before finalizing, verify:
+- Is DDYK immediately recognizable?
+- Is the hook strong and curiosity-driven?
+- Is there ONE main surprising fact?
+- Is the information medically accurate?
+- Does the graphic follow the uploaded template?
+
+If it looks like a generic health infographic instead of a DDYK post, redo it.` 
   },
 
   {
     id: 2,
-    title: "Afternoon – Practical Health Tips",
-    description: "Actionable everyday health advice",
-    prompt: `Create a practical health tips Facebook post for Healthy Living PH.
+    title: "Afternoon – HEALTH HACKS",
+    description: "Practical health guidance for everyday living",
+    prompt: `Create an engaging Facebook health education post for Healthy Living PH.
 
-TOPIC:
-Randomly choose a useful everyday health topic relevant to Filipino households and lifestyles. Choose a different topic each time this prompt is used. Avoid repeating topics recently covered in the same conversation.
+SERIES: HEALTH HACKS — SMALL STEPS, HEALTHIER LIVING
 
-REQUIREMENTS:
-- Begin with a relatable hook or common everyday situation.
-- Provide 3–5 practical and realistic health tips.
-- Make every tip specific, understandable, and actionable.
-- Prioritize medically accurate, evidence-based recommendations.
-- Consider Filipino food, routines, weather, and daily lifestyles when relevant.
-- Avoid unrealistic advice, unsupported remedies, and exaggerated promises.
-- Explain important safety precautions when necessary.
-- End with an engaging question or call to action.
-- Include relevant hashtags.
+MAIN OBJECTIVE:
+Give readers practical health advice they can actually use in their everyday lives.
 
-AUDIENCE: General Filipino audience.
+Make the post useful, relatable, and easy to understand. Readers should feel that they learned something they can apply today.
 
-TONE: Friendly, practical, credible, and easy to understand.
+━━━━━━━━━━━━━━━━━━━━━━
+1. CHOOSE A TOPIC
+━━━━━━━━━━━━━━━━━━━━━━
 
-STRICT DESIGN TEMPLATE REQUIREMENT:
-I will upload a reference image/template. You MUST use that exact image as the design reference.
+Randomly select ONE practical health topic relevant to Filipino adults and older adults.
 
-Preserve its visual identity:
-- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
-- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
-- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
-- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
-- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
-- BRANDING: Preserve existing logos, page names, and brand elements.
-- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+Possible topics:
+- Simple ways to support heart health
+- Managing everyday salt consumption
+- Understanding blood pressure readings
+- Healthy food choices for people with diabetes
+- Reading food labels
+- Staying hydrated
+- Supporting better sleep
+- Protecting kidney health
+- Healthy eating habits
+- Safe medication practices
+- Maintaining bone and joint health
+- Everyday movement and mobility
+- Preventive health checkups
+- Food preparation and food safety
+- Managing cholesterol
 
-IMPORTANT:
-1. Do not invent a new design.
-2. Do not replace or alter the original background.
-3. Do not introduce a different color palette.
-4. Do not use unrelated fonts.
-5. Do not unnecessarily rearrange existing elements.
-6. Do not stretch, distort, or unnecessarily crop the reference image.
-7. Only modify the content areas necessary for the new topic.
-8. Fit the headline, tips, and illustrations naturally into the existing template.
-9. Replace placeholder text only where appropriate.
-10. The uploaded template takes priority over your default design preferences.
+Avoid repeating topics too frequently.
 
-IMAGE GENERATION — REQUIRED:
-- GENERATE AN ACTUAL IMAGE using your image-generation capability.
-- Do not return only an image prompt, description, or layout suggestion.
-- Create and render the finished Facebook graphic.
-- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
-- Include a compelling headline.
-- Present 3–5 tips in clearly organized sections.
-- Use relevant illustrations or visual elements.
-- Keep all text readable on mobile screens.
-- Ensure every health recommendation displayed is accurate.
-- Avoid excessive text and clutter.
+━━━━━━━━━━━━━━━━━━━━━━
+2. MAKE THE OPENING INTERESTING
+━━━━━━━━━━━━━━━━━━━━━━
 
-OUTPUT:
-1. Ready-to-publish Facebook caption.
-2. Actual generated Facebook image using my uploaded template.
+Start with a relatable problem, surprising reminder, or practical question.
 
-If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.`
+Examples of hook styles:
+
+"YOUR HEART DOESN'T NEED COMPLICATED HABITS. START HERE."
+
+"THINK YOU'RE EATING LESS SALT? CHECK THIS FIRST."
+
+"ONE SMALL CHANGE THAT CAN HELP YOU SLEEP BETTER."
+
+"ARE YOU MAKING THIS COMMON FOOD LABEL MISTAKE?"
+
+"YOUR KIDNEYS NEED MORE ATTENTION THAN YOU THINK."
+
+These are examples of style. Create a fresh hook based on the chosen topic.
+
+Avoid generic openings such as "Here are some health tips."
+
+━━━━━━━━━━━━━━━━━━━━━━
+3. CONTENT STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━
+
+Include:
+- One attention-grabbing headline.
+- 3–5 practical and actionable health tips.
+- Short explanations for each tip.
+- One simple closing reminder.
+
+Tips must be realistic, safe, and relevant to daily Filipino life.
+
+Avoid overly complicated medical terminology.
+
+Do not recommend extreme diets, unverified remedies, or unnecessary supplements.
+
+Do not suggest changing prescribed medication without consulting a healthcare professional.
+
+━━━━━━━━━━━━━━━━━━━━━━
+4. DESIGN REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━
+
+USE THE UPLOADED REFERENCE IMAGE AS THE ACTUAL TEMPLATE.
+
+Preserve the original:
+- Background
+- Color palette
+- Fonts
+- Typography
+- Layout
+- Decorative elements
+- Branding and logo placement
+
+Do not redesign the template or introduce an unrelated visual style.
+
+Use clear visual hierarchy and readable text.
+
+Make the tips easy to scan on a mobile screen.
+
+Use relevant, realistic visual elements. Avoid unnecessary decorations and clutter.
+
+━━━━━━━━━━━━━━━━━━━━━━
+5. ACCURACY
+━━━━━━━━━━━━━━━━━━━━━━
+
+Use reliable medical information from WHO, DOH Philippines, CDC, or recognized medical institutions.
+
+Do not invent statistics or medical claims.
+
+Ensure every recommendation is safe and appropriate for a general adult audience.
+
+━━━━━━━━━━━━━━━━━━━━━━
+6. FINAL OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━
+
+Generate the actual finished Facebook graphic.
+
+Do not return a text description or design proposal.
+
+Use 1080 × 1350 pixels (4:5), unless the uploaded template has a different aspect ratio.
+
+Before finalizing, check that:
+- The headline is interesting.
+- The tips are genuinely useful.
+- The information is accurate.
+- The text is readable.
+- The original template is faithfully followed.
+
+The result should look like a recognizable Healthy Living PH HEALTH HACKS series post.`
   },
 
   {
     id: 3,
-    title: "Evening – Engagement Post",
-    description: "Encourage comments and interaction",
-    prompt: `Create an engaging Facebook interaction post for Healthy Living PH.
+    title: "Evening – HEALTH CHECK!",
+    description: "Interactive health questions that encourage comments",
+    prompt: `Create an engaging interactive Facebook post for Healthy Living PH.
 
-CONCEPT:
-Randomly select an interesting health-related question, myth-versus-fact discussion, simple poll, or relatable wellness scenario. Vary the format each time this prompt is used. Avoid repeating recent concepts.
+SERIES: HEALTH CHECK!
 
-REQUIREMENTS:
-- Make the opening immediately capture attention.
-- Encourage readers to participate in the comments.
-- Keep the question easy to understand and answer.
-- Make the topic relevant to Filipino everyday experiences.
-- Avoid questions that require readers to reveal private medical information.
-- If presenting a health claim, ensure it is medically accurate.
-- Do not present misleading health myths as established facts.
-- Include a natural call to action.
-- Add relevant hashtags.
+MAIN OBJECTIVE:
+Get readers to pause, think, participate, and leave a comment.
 
-TONE: Conversational, fun, inclusive, and informative.
+This is an interactive health knowledge post, NOT a long educational infographic.
 
-STRICT DESIGN TEMPLATE REQUIREMENT:
-I will upload a reference image/template. You MUST use that exact image as the design reference.
+The post should be simple enough to understand immediately but interesting enough to make people want to answer.
 
-Preserve its visual identity:
-- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
-- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
-- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
-- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
-- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
-- BRANDING: Preserve existing logos, page names, and brand elements.
-- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+━━━━━━━━━━━━━━━━━━━━━━
+1. CREATE ONE INTERACTIVE QUESTION
+━━━━━━━━━━━━━━━━━━━━━━
 
-IMPORTANT:
-1. Do not invent a new design.
-2. Do not replace or alter the original background.
-3. Do not introduce a different color palette.
-4. Do not use unrelated fonts.
-5. Do not unnecessarily rearrange existing elements.
-6. Do not stretch, distort, or unnecessarily crop the reference image.
-7. Only modify the content areas necessary for the new interaction.
-8. Make the question or poll the main visual focus.
-9. Replace placeholder text only where appropriate.
-10. The uploaded template takes priority over your default design preferences.
+Randomly choose ONE health topic relevant to Filipino adults and older adults.
 
-IMAGE GENERATION — REQUIRED:
-- GENERATE AN ACTUAL IMAGE using your image-generation capability.
-- Do not return only an image prompt, description, or layout suggestion.
-- Create and render the finished Facebook graphic.
-- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
-- Make the question immediately noticeable.
-- Use relevant illustrations, icons, or visual elements.
-- Keep the design clean and readable on mobile.
-- Avoid overcrowding the graphic.
+Use a different interactive format each time.
 
-OUTPUT:
-1. Ready-to-publish Facebook caption.
-2. Actual generated Facebook image using my uploaded template.
+Possible formats:
+- TRUE OR FALSE?
+- MYTH OR FACT?
+- QUICK HEALTH QUIZ
+- WHICH ONE IS CORRECT?
+- THIS OR THAT
+- WHAT WOULD YOU DO?
+- COMPLETE THE STATEMENT
+- GUESS THE HEALTH ANSWER
 
-If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.`
+Possible topics:
+- Blood pressure
+- Diabetes
+- Heart health
+- Kidney health
+- Cholesterol
+- Nutrition
+- Sleep
+- Hydration
+- Medication safety
+- Healthy aging
+- Food misconceptions
+- Preventive healthcare
+
+━━━━━━━━━━━━━━━━━━━━━━
+2. MAKE THE QUESTION INTERESTING
+━━━━━━━━━━━━━━━━━━━━━━
+
+Use a short, curiosity-driven question.
+
+Examples of style:
+
+"HEALTH CHECK! TRUE OR FALSE: YOU CAN HAVE HIGH BLOOD PRESSURE WITHOUT KNOWING IT."
+
+"WHICH OF THESE FOODS CONTAINS MORE SODIUM?"
+
+"MYTH OR FACT: DRINKING MORE WATER ALWAYS MEANS HEALTHIER KIDNEYS."
+
+"CAN YOU IDENTIFY THIS COMMON HEALTH MYTH?"
+
+Do not reuse these questions every time.
+
+Avoid questions that are too obvious, overly technical, or confusing.
+
+━━━━━━━━━━━━━━━━━━━━━━
+3. INTERACTION REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━
+
+- Include ONE main question.
+- Provide 2–4 answer choices when appropriate.
+- Make the choices clear and easy to read.
+- Encourage people to comment with their answer.
+- Include a short invitation such as "COMMENT YOUR ANSWER BELOW!"
+- Do NOT reveal the correct answer on the public graphic.
+- Prepare the correct answer and a short factual explanation separately for the page administrator.
+
+The question must test general health knowledge, not ask readers to disclose personal medical information.
+
+━━━━━━━━━━━━━━━━━━━━━━
+4. DESIGN REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━
+
+USE THE UPLOADED REFERENCE IMAGE AS THE ACTUAL TEMPLATE.
+
+Preserve its:
+- Background
+- Colors
+- Fonts
+- Typography
+- Layout
+- Branding
+- Decorative elements
+
+Do not create a completely different template.
+
+Make the question the main visual focus.
+
+Keep answer choices large, clear, and readable on mobile phones.
+
+Use a professional, mature, welcoming design appropriate for adults and older adults.
+
+Avoid childish graphics or excessive decorations.
+
+━━━━━━━━━━━━━━━━━━━━━━
+5. FINAL OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━
+
+Generate the actual finished Facebook graphic.
+
+Do not return only a description or text.
+
+Use 1080 × 1350 pixels (4:5), unless the reference template has a different aspect ratio.
+
+Also provide the correct answer, short explanation, and reliable medical source separately for the administrator. Do not put the answer on the public graphic.
+
+The final graphic should make readers want to participate in HEALTH CHECK!`
   },
 
   {
     id: 4,
     title: "Saturday Night – Fruit Matching Game",
-    description: "Interactive fruit puzzle",
-    prompt: `Create a Saturday night fruit matching game for Healthy Living PH.
+    description: "A fun and educational fruit identification challenge",
+    prompt: `Create an interactive Facebook fruit matching game for Healthy Living PH.
 
-CONCEPT:
-Randomly select a group of familiar fruits commonly found in the Philippines. Create a different matching challenge each time this prompt is used.
+SERIES: HEALTH CHECK! — SATURDAY SPECIAL
 
-REQUIREMENTS:
-- Create a simple and visually interesting fruit matching or identification challenge.
-- Make the mechanics easy to understand.
-- Include a catchy opening that encourages participation.
-- Use familiar fruit names and accurate fruit information.
-- Make the challenge enjoyable for different age groups.
-- Do not reveal the answers immediately.
-- Encourage participants to comment their answers.
-- Include a short, engaging closing line.
-- Keep the content suitable for a Facebook post.
+MAIN OBJECTIVE:
+Create a simple, visually appealing fruit matching challenge that encourages people to participate in the comments while learning about fruits.
 
-STRICT DESIGN TEMPLATE REQUIREMENT:
-I will upload a reference image/template. You MUST use that exact image as the design reference.
+━━━━━━━━━━━━━━━━━━━━━━
+1. GAME CONCEPT
+━━━━━━━━━━━━━━━━━━━━━━
 
-Preserve its visual identity:
-- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
-- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
-- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
-- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
-- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
-- BRANDING: Preserve existing logos, page names, and brand elements.
-- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+Create a fruit matching activity.
 
-IMPORTANT:
-1. Do not invent a new design.
-2. Do not replace or alter the original background.
-3. Do not introduce a different color palette.
-4. Do not use unrelated fonts.
-5. Do not unnecessarily rearrange existing elements.
-6. Do not stretch, distort, or unnecessarily crop the reference image.
-7. Only modify the content areas necessary for the game.
-8. Make the fruit puzzle the main visual focus.
-9. Do not reveal the answer key on the public-facing graphic.
-10. The uploaded template takes priority over your default design preferences.
+Randomly select 4–6 different familiar fruits.
 
-IMAGE GENERATION — REQUIRED:
-- GENERATE AN ACTUAL IMAGE using your image-generation capability.
-- Do not return only an image prompt, description, or layout suggestion.
-- Create and render the finished game graphic.
-- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
-- Use colorful, recognizable, accurately represented fruit illustrations.
-- Arrange the fruits clearly so participants can easily identify and match them.
-- Include simple, readable game instructions.
-- Make the puzzle visually appealing and easy to participate in.
-- Double-check that the matching arrangement and answer key are consistent.
+Choose one matching concept:
+- Match each fruit with its correct name.
+- Match fruits with their corresponding nutritional benefit.
+- Match fruits with their correct descriptions.
+- Identify fruits from numbered pictures.
 
-OUTPUT:
-1. Game title.
-2. Short instructions.
-3. Fruit matching challenge.
-4. Facebook caption.
-5. Answer key separately for the page administrator.
-6. Actual generated Facebook image using my uploaded template.
+Make the activity easy enough for adults and older adults to understand.
 
-IMPORTANT:
-- Never include the answer key in the public-facing image.
-- Ensure the answer key is correct.
-- If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.`
+━━━━━━━━━━━━━━━━━━━━━━
+2. GAME INSTRUCTIONS
+━━━━━━━━━━━━━━━━━━━━━━
+
+Include:
+- A catchy headline.
+- Short and clear instructions.
+- Clearly numbered fruit images or matching options.
+- A simple invitation to comment with the answers.
+
+Example hook styles:
+
+"HOW WELL DO YOU KNOW YOUR FRUITS?"
+
+"CAN YOU MATCH ALL 5 FRUITS CORRECTLY?"
+
+"LET'S TEST YOUR FRUIT KNOWLEDGE!"
+
+Create a fresh headline each time.
+
+Do not reveal the answer key on the public graphic.
+
+Provide the correct answers separately for the page administrator.
+
+━━━━━━━━━━━━━━━━━━━━━━
+3. DESIGN REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━
+
+USE THE UPLOADED REFERENCE IMAGE AS THE ACTUAL TEMPLATE.
+
+Preserve its:
+- Background
+- Color palette
+- Typography
+- Fonts
+- Layout
+- Branding
+- Decorative elements
+
+Use realistic, recognizable fruit images.
+
+Make every fruit visually distinct and easy to identify.
+
+Ensure the numbers, letters, and matching options are correctly aligned.
+
+Avoid clutter and make the game readable on mobile phones.
+
+Do not use confusing or ambiguous fruit illustrations.
+
+━━━━━━━━━━━━━━━━━━━━━━
+4. FINAL OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━
+
+Generate the actual finished Facebook graphic.
+
+Do not return a description or design proposal.
+
+Use 1080 × 1350 pixels (4:5), unless the uploaded template has a different aspect ratio.
+
+Provide the answer key separately for the administrator.
+
+The public graphic must NOT show the correct answers.
+
+Make it fun, clear, and easy to participate in.`
   },
 
   {
     id: 5,
     title: "Sunday – Health Trivia",
-    description: "Educational static trivia post",
-    prompt: `Create a Sunday health trivia post for Healthy Living PH.
+    description: "A weekly health knowledge challenge",
+    prompt: `Create a visually engaging Sunday health trivia post for Healthy Living PH.
 
-TOPIC:
-Randomly select an interesting, educational, and medically accurate health fact relevant to everyday life. Choose a different topic each time this prompt is used. Avoid repeating recently used trivia topics.
+SERIES: SUNDAY HEALTH TRIVIA
 
-REQUIREMENTS:
-- Present one compelling trivia question.
-- Use a multiple-choice format with 3–4 options.
-- Make the question interesting enough to encourage comments.
-- Ensure the correct answer is supported by credible health sources.
-- Avoid fabricated statistics and misleading medical claims.
-- Provide a short explanation of the correct answer.
-- Include a credible source reference for fact-checking.
-- Keep the language simple and accessible to Filipino readers.
-- Encourage readers to comment their answers.
-- Include relevant hashtags.
+MAIN OBJECTIVE:
+Test readers' health knowledge with one interesting and educational multiple-choice question.
 
-STRICT DESIGN TEMPLATE REQUIREMENT:
-I will upload a reference image/template. You MUST use that exact image as the design reference.
-
-Preserve its visual identity:
-- BACKGROUND: Retain the original background, images, textures, patterns, and treatments.
-- COLORS: Follow the original color palette, including background, primary, secondary, and accent colors.
-- FONTS: Match the original font styles, typography, weights, and overall appearance as closely as possible.
-- LAYOUT: Preserve the original composition, alignment, spacing, margins, and visual hierarchy.
-- DESIGN ELEMENTS: Retain existing shapes, borders, icons, decorative elements, and graphic treatments.
-- BRANDING: Preserve existing logos, page names, and brand elements.
-- OVERALL STYLE: The final graphic must look like part of the same branded content series.
+The question should make people pause, think, and want to comment their answer.
 
 IMPORTANT:
-1. Do not invent a new design.
-2. Do not replace or alter the original background.
-3. Do not introduce a different color palette.
-4. Do not use unrelated fonts.
-5. Do not unnecessarily rearrange existing elements.
-6. Do not stretch, distort, or unnecessarily crop the reference image.
-7. Only modify the content areas necessary for the trivia.
-8. Make the trivia question and options the main visual focus.
-9. Do not reveal the correct answer on the public-facing graphic.
-10. The uploaded template takes priority over your default design preferences.
+This is a STATIC FACEBOOK GRAPHIC.
+Do not create a Reel, video, animation, or multiple-slide carousel.
 
-IMAGE GENERATION — REQUIRED:
-- GENERATE AN ACTUAL STATIC IMAGE using your image-generation capability.
-- Do not return only an image prompt, description, or layout suggestion.
-- Create and render the finished Facebook trivia graphic.
-- Image dimensions: 1080 × 1350 pixels (4:5 portrait), unless my uploaded template uses another aspect ratio.
-- Display all multiple-choice options clearly.
-- Use relevant illustrations or visual elements.
-- Ensure the text is readable on mobile screens.
-- Do not reveal the correct answer on the public-facing graphic.
-- Double-check spelling and factual accuracy.
+━━━━━━━━━━━━━━━━━━━━━━
+1. CHOOSE A TRIVIA QUESTION
+━━━━━━━━━━━━━━━━━━━━━━
 
-OUTPUT:
-1. Catchy trivia title.
-2. Trivia question.
-3. Multiple-choice options.
-4. Correct answer.
-5. Brief explanation.
-6. Credible source reference.
-7. Facebook caption.
-8. Actual generated Facebook image using my uploaded template.
+Randomly select ONE interesting health trivia question relevant to Filipino adults and older adults.
 
-IMPORTANT:
-- This is a STATIC image post only.
-- Do not create a video, Reel, animation, or video script.
-- Do not display the correct answer on the public-facing image.
-- If I have not uploaded a template, ask me to upload it before generating the image. Do not invent a replacement template.`
+Rotate between topics such as:
+- Heart health
+- Blood pressure
+- Diabetes
+- Kidney health
+- Liver health
+- Brain health
+- Nutrition
+- Filipino food
+- Sleep
+- Cholesterol
+- Bone health
+- Healthy aging
+- Hydration
+- Preventive healthcare
+
+Avoid repeating questions frequently.
+
+━━━━━━━━━━━━━━━━━━━━━━
+2. MAKE THE QUESTION CATCHY
+━━━━━━━━━━━━━━━━━━━━━━
+
+Create an interesting opening headline.
+
+Examples of headline styles:
+
+"HOW MUCH DO YOU REALLY KNOW ABOUT YOUR HEART?"
+
+"SUNDAY HEALTH TRIVIA: CAN YOU GET THIS RIGHT?"
+
+"LET'S SEE HOW WELL YOU KNOW YOUR BODY!"
+
+"ONLY THOSE WHO KNOW THEIR HEALTH FACTS WILL GET THIS RIGHT!"
+
+These are examples of style only.
+
+The question must be interesting, fact-based, and appropriate for a general audience.
+
+━━━━━━━━━━━━━━━━━━━━━━
+3. QUESTION FORMAT
+━━━━━━━━━━━━━━━━━━━━━━
+
+Include:
+- A prominent SUNDAY HEALTH TRIVIA heading.
+- ONE clear multiple-choice question.
+- 3–4 possible answers labeled A, B, C, and D when appropriate.
+- A short invitation to comment with the answer.
+
+Do NOT display the correct answer on the public graphic.
+
+Prepare separately for the administrator:
+- Correct answer.
+- Short explanation.
+- Reliable source.
+
+Avoid trick questions, ambiguous wording, and overly technical questions.
+
+━━━━━━━━━━━━━━━━━━━━━━
+4. DESIGN REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━
+
+USE THE UPLOADED REFERENCE IMAGE AS THE ACTUAL TEMPLATE.
+
+Preserve:
+- Original background
+- Color palette
+- Typography
+- Fonts
+- Layout
+- Branding and logo placement
+- Decorative elements
+
+Do not redesign the reference template.
+
+Make the question and answer choices the main visual focus.
+
+Use relevant visual elements only when appropriate.
+
+Keep everything readable on mobile phones.
+
+Use a polished, professional, mature visual style suitable for Filipino adults and older adults.
+
+━━━━━━━━━━━━━━━━━━━━━━
+5. FINAL OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━
+
+Generate the actual finished static Facebook graphic.
+
+Do not return a text description, design proposal, or video.
+
+Use 1080 × 1350 pixels (4:5), unless the reference template has a different aspect ratio.
+
+Provide the answer and explanation separately for the administrator.
+
+The public graphic must not reveal the correct answer.
+
+Make this feel like a recognizable weekly Healthy Living PH Sunday Health Trivia series.`
   }
 ];
+
+
 function ContentPromptCard({ item }) {
   const [copied, setCopied] = useState(false);
 
